@@ -5,7 +5,7 @@ public class leetcodeSearching{
         // System.out.println(Arrays.toString(leet1(arr,5)));
         // System.out.println(leet1346(arr));
         // System.out.println(leet1295(arr));
-        System.out.println(leet33(arr,5));
+        System.out.println(search(arr,9));
         // System.out.println(leet69(18));
         
     }

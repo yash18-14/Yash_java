@@ -1,14 +1,25 @@
 import java.util.*;
 public class leetcodeRecursion{
     public static void main(String[] args){        
-    int[] arr1 = {1,2,2,1};
-    int[] arr2 = {2,2};
-        
-        pattern(5);
+    // int[] arr1 = {1,2,2,1};
+    // int[] arr2 = {2,2};
+    // String str = "Yash";
+    // reve(str);
+    //     System.out.println(find(arr1,arr2));
+    // String s = "the sky is blue";
+        Deque<Integer> st = new ArrayDeque<>();
+            st.push(10);
+            st.push(20);
+            st.push(30);
+            st.push(40);
+            st.push(50);
+            System.out.println(findMiddleFromStack(st));
+            
+
     }
     static int leet509(int n){
         if(n==0){
-            return 0;
+            return 0;               
         }
         else if(n==1){
             return 1;
@@ -848,4 +859,25 @@ public class leetcodeRecursion{
         }
         return maxlength;  
     } 
+    static boolean find(int[]a,int[]b){
+        HashSet<Integer> set = new HashSet<>();
+        for(int num: a){
+            set.add(num);
+        }
+        for(int num: b){
+            if(!set.contains(b[num]));
+            return false;
+        }
+        return true;
+    }
+    static int findMiddleFromStack(Deque<Integer> st){
+        int size = st.size();
+        int count = 0;
+        while(count != size/2){
+            st.pop();
+            count++;
+        }
+        return st.peek();
+    }
+    
 }                       

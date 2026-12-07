@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<aleins>
+    <alein>
+        <name>navin</name>
+        <salary>3000</salary>
+    </alein>
+
+    <alein>
+        <name>manoj</name> 
+        <salary>5000</salary>
+    </alein>
+</aleins>
