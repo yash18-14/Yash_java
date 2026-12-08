@@ -7,13 +7,8 @@ public class leetcodeRecursion{
     // reve(str);
     //     System.out.println(find(arr1,arr2));
     // String s = "the sky is blue";
-        Deque<Integer> st = new ArrayDeque<>();
-            st.push(10);
-            st.push(20);
-            st.push(30);
-            st.push(40);
-            st.push(50);
-            System.out.println(findMiddleFromStack(st));
+        
+        System.out.println(Arrays.toString(getNoZeroIntegers(19)));
             
 
     }
@@ -878,6 +873,19 @@ public class leetcodeRecursion{
             count++;
         }
         return st.peek();
+    }
+    static int[] getNoZeroIntegers(int n) {
+        int[] ans = new int[2];
+        for(int i=1; i<n-1; i++){
+            int j = n-i;
+            if((i+j) == n && !String.valueOf(i).contains("0") && !String.valueOf(j).contains("0")){
+                ans[0] = i;
+                ans[1] = j;
+                break;
+            }
+
+        }
+        return ans;
     }
     
 }                       
