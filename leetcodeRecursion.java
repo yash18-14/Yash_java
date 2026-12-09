@@ -887,5 +887,22 @@ public class leetcodeRecursion{
         }
         return ans;
     }
+    static boolean isLongPressedName(String name, String typed){
+        int i = 0;
+        int j = 0;
+
+        while(j < typed.length()) {
+
+            if(i < name.length() && name.charAt(i) == typed.charAt(j)) {
+                i++;
+                j++;
+            }
+            else {
+                j++;
+            }
+        }
+
+        return i == name.length();
+    }
     
 }                       
