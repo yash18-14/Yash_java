@@ -904,5 +904,26 @@ public class leetcodeRecursion{
 
         return i == name.length();
     }
+    static int longestUniqueSubstr(String s) {
+        ArrayList<Character> list = new ArrayList<>();
+        char[] arr = s.toCharArray();
+        int max = 0;
+        int currMax = 0;
+        for(int i=0; i<arr.length-1; i++){
+            if(!list.contains(arr[i])){
+                list.add(arr[i]);
+                currMax = currMax+list.size();
+            }
+            else{
+                list.clear();
+                if(currMax>max){
+                    max = currMax;
+                }
+                currMax = 0;
+            }
+        }
+        return max;
+        
+    }
     
 }                       
