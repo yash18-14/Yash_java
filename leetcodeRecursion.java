@@ -925,5 +925,48 @@ public class leetcodeRecursion{
         return max;
         
     }
+    static boolean isValid(String s){
+        Stack<Character> st = new Stack<>();
+        for(int i=0; i<s.length(); i++){
+            if(s.charAt(i) == '(' || s.charAt(i) == '{' || s.charAt(i) == '['){
+                st.push(s.charAt(i));
+            }
+            else if(s.charAt(i) == ')' && st.peek() == '('){
+                st.pop();
+            }
+            else if(s.charAt(i) == '}' && st.peek() == '{'){
+                st.pop();
+            }
+            else if(s.charAt(i) == ']' && st.peek() == '['){
+                st.pop();
+            }
+            
+        }
+        if(!st.isEmpty()){
+            return false;
+        }
+        return true;
+    }
+    static String removeStars(String s) {
+        Deque<Character> st = new ArrayDeque<>();
+        StringBuilder ans = new StringBuilder();
+        for(char ch: s.toCharArray()){
+            if(ch != '*'){
+                st.push(ch);
+            }
+            else if(ch == '*'){
+                if(!st.isEmpty()){
+                    st.pop();
+                }
+            }
+        }
+        if(!st.isEmpty()){
+            while(!st.isEmpty()){
+                ans.append(st.pop());
+            }
+        }
+
+        return ans.reverse().toString();
+    }
     
 }                       
